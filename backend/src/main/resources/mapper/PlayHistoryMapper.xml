@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musiconline.history.mapper.PlayHistoryMapper">
+
+    <select id="selectRecentTracks" resultType="com.musiconline.catalog.dto.TrackView">
+        SELECT
+            t.id,
+            t.title,
+            t.genre,
+            t.duration_seconds,
+            t.audio_path AS audio_url,
+            t.cover_path AS cover_url,
+            t.play_count,
+            t.artist_id,
+            ar.name AS artist_name,
+            t.album_id,
+            al.title AS album_title
+        FROM (
+            SELECT track_id, MAX(played_at) AS last_played
+            FROM play_history
+            WHERE user_id = #{userId}
+            GROUP BY track_id
+            ORDER BY last_played DESC
+            LIMIT #{limit}
+        ) h
+        JOIN track t ON t.id = h.track_id
+        JOIN artist ar ON ar.id = t.artist_id
+        LEFT JOIN album al ON al.id = t.album_id
+        ORDER BY h.last_played DESC
+    </select>
+</mapper>

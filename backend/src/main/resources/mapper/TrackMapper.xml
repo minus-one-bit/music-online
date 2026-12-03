@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musiconline.catalog.mapper.TrackMapper">
+
+    <sql id="trackColumns">
+        t.id,
+        t.title,
+        t.genre,
+        t.duration_seconds,
+        t.audio_path AS audio_url,
+        t.cover_path AS cover_url,
+        t.play_count,
+        t.artist_id,
+        ar.name AS artist_name,
+        t.album_id,
+        al.title AS album_title
+    </sql>
+
+    <select id="selectTrackPage" resultType="com.musiconline.catalog.dto.TrackView">
+        SELECT <include refid="trackColumns"/>
+        FROM track t
+        JOIN artist ar ON ar.id = t.artist_id
+        LEFT JOIN album al ON al.id = t.album_id
+        <where>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (t.title LIKE CONCAT('%', #{q.keyword}, '%')
+                OR ar.name LIKE CONCAT('%', #{q.keyword}, '%')
+                OR al.title LIKE CONCAT('%', #{q.keyword}, '%'))
+            </if>
+            <if test="q.genre != null and q.genre != ''">
+                AND t.genre = #{q.genre}
+            </if>
+            <if test="q.artistId != null">
+                AND t.artist_id = #{q.artistId}
+            </if>
+            <if test="q.albumId != null">
+                AND t.album_id = #{q.albumId}
+            </if>
+        </where>
+        <choose>
+            <when test="q.hotFirst()">ORDER BY t.play_count DESC, t.id DESC</when>
+            <otherwise>ORDER BY t.created_at DESC, t.id DESC</otherwise>
+        </choose>
+    </select>
+
+    <select id="selectTrackViewById" resultType="com.musiconline.catalog.dto.TrackView">
+        SELECT <include refid="trackColumns"/>
+        FROM track t
+        JOIN artist ar ON ar.id = t.artist_id
+        LEFT JOIN album al ON al.id = t.album_id
+        WHERE t.id = #{id}
+    </select>
+
+    <select id="selectTracksByPlaylist" resultType="com.musiconline.catalog.dto.TrackView">
+        SELECT <include refid="trackColumns"/>
+        FROM playlist_track pt
+        JOIN track t ON t.id = pt.track_id
+        JOIN artist ar ON ar.id = t.artist_id
+        LEFT JOIN album al ON al.id = t.album_id
+        WHERE pt.playlist_id = #{playlistId}
+        ORDER BY pt.position, pt.id
+    </select>
+
+    <select id="selectTracksByIds" resultType="com.musiconline.catalog.dto.TrackView">
+        SELECT <include refid="trackColumns"/>
+        FROM track t
+        JOIN artist ar ON ar.id = t.artist_id
+        LEFT JOIN album al ON al.id = t.album_id
+        WHERE t.id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY FIELD(t.id,
+        <foreach collection="ids" item="id" separator=",">
+            #{id}
+        </foreach>
+        )
+    </select>
+</mapper>

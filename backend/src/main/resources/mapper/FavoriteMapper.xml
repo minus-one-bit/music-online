@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musiconline.favorite.mapper.FavoriteMapper">
+
+    <select id="selectFavoriteTracks" resultType="com.musiconline.catalog.dto.TrackView">
+        SELECT
+            t.id,
+            t.title,
+            t.genre,
+            t.duration_seconds,
+            t.audio_path AS audio_url,
+            t.cover_path AS cover_url,
+            t.play_count,
+            t.artist_id,
+            ar.name AS artist_name,
+            t.album_id,
+            al.title AS album_title
+        FROM favorite f
+        JOIN track t ON t.id = f.target_id
+        JOIN artist ar ON ar.id = t.artist_id
+        LEFT JOIN album al ON al.id = t.album_id
+        WHERE f.user_id = #{userId}
+          AND f.target_type = 'TRACK'
+        ORDER BY f.created_at DESC, f.id DESC
+    </select>
+
+    <select id="selectFavoritePlaylists" resultType="com.musiconline.playlist.dto.PlaylistView">
+        SELECT
+            p.id,
+            p.name,
+            p.description,
+            p.cover_path AS cover_url,
+            p.visibility,
+            p.owner_id,
+            u.username AS owner_name,
+            (SELECT COUNT(*) FROM playlist_track pt WHERE pt.playlist_id = p.id) AS track_count,
+            p.created_at
+        FROM favorite f
+        JOIN playlist p ON p.id = f.target_id
+        JOIN app_user u ON u.id = p.owner_id
+        WHERE f.user_id = #{userId}
+          AND f.target_type = 'PLAYLIST'
+        ORDER BY f.created_at DESC, f.id DESC
+    </select>
+</mapper>

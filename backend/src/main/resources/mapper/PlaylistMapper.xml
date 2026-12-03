@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.musiconline.playlist.mapper.PlaylistMapper">
+
+    <sql id="playlistColumns">
+        p.id,
+        p.name,
+        p.description,
+        p.cover_path AS cover_url,
+        p.visibility,
+        p.owner_id,
+        u.username AS owner_name,
+        (SELECT COUNT(*) FROM playlist_track pt WHERE pt.playlist_id = p.id) AS track_count,
+        p.created_at
+    </sql>
+
+    <select id="selectPlaylistPage" resultType="com.musiconline.playlist.dto.PlaylistView">
+        SELECT <include refid="playlistColumns"/>
+        FROM playlist p
+        JOIN app_user u ON u.id = p.owner_id
+        <where>
+            <if test="ownerId != null">
+                AND p.owner_id = #{ownerId}
+            </if>
+            <if test="ownerId == null">
+                AND p.visibility = 'PUBLIC'
+            </if>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND (p.name LIKE CONCAT('%', #{q.keyword}, '%')
+                OR p.description LIKE CONCAT('%', #{q.keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY p.created_at DESC, p.id DESC
+    </select>
+
+    <select id="selectPlaylistViewById" resultType="com.musiconline.playlist.dto.PlaylistView">
+        SELECT <include refid="playlistColumns"/>
+        FROM playlist p
+        JOIN app_user u ON u.id = p.owner_id
+        WHERE p.id = #{id}
+    </select>
+</mapper>

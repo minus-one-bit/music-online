@@ -1,0 +1,28 @@
+# Java / Maven
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+backend/application-dev.yml
+backend/src/main/resources/application-dev.yml
+
+# Runtime data
+data/
+*.log
+logs/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Uploaded media
+backend/data/
