@@ -74,7 +74,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET,
                                 "/api/tracks/**", "/api/artists/**", "/api/albums/**",
-                                "/api/genres", "/api/playlists/**").permitAll()
+                                "/api/genres", "/api/playlists/**", "/api/external/**",
+                                "/api/recommendations", "/api/assistant/status").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/tracks/*/play").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

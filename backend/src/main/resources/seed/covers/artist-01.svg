@@ -1,19 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f2027"/>
-      <stop offset="100%" stop-color="#2c5364"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#7ad7c4" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#7ad7c4" stop-opacity="0"/>
+    <radialGradient id="glow" cx="26%" cy="16%" r="86%">
+      <stop offset="0%" stop-color="#2b2214"/>
+      <stop offset="55%" stop-color="#12100c"/>
+      <stop offset="100%" stop-color="#0a0908"/>
     </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
   </defs>
-  <rect width="600" height="600" fill="url(#bg)"/>
-  <circle cx="300" cy="250" r="230" fill="url(#glow)"/>
-  <circle cx="300" cy="250" r="150" fill="none" stroke="#7ad7c4" stroke-opacity="0.55" stroke-width="2"/>
-  <circle cx="300" cy="250" r="96" fill="none" stroke="#7ad7c4" stroke-opacity="0.8" stroke-width="2"/>
-  <circle cx="300" cy="250" r="20" fill="#7ad7c4"/>
-  <text x="46" y="520" fill="#ffffff" fill-opacity="0.9" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600">林间电台</text>
-  <text x="46" y="556" fill="#7ad7c4" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="4">MUSIC ONLINE</text>
+  <rect width="600" height="600" fill="url(#glow)"/>
+  <rect width="600" height="600" filter="url(#grain)" opacity="0.055"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#c8a66b" stroke-opacity="0.22"/>
+  <text x="52" y="70" fill="#c8a66b" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="10" letter-spacing="5">MUSIC ONLINE</text>
+  <text x="548" y="70" text-anchor="end" fill="#8d8375" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="10" letter-spacing="3">NO. 01 / 2026</text>
+  <text x="576" y="300" transform="rotate(90 576 300)" text-anchor="middle" fill="#8d8375"
+        font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="9" letter-spacing="5">SIDE A</text>
+
+  <circle cx="300" cy="248" r="186" fill="none" stroke="#c8a66b" stroke-opacity="0.22"/>
+  <circle cx="300" cy="248" r="150" fill="none" stroke="#c8a66b" stroke-opacity="0.4" stroke-dasharray="2 9"/>
+  <circle cx="300" cy="248" r="112" fill="none" stroke="#c8a66b" stroke-opacity="0.6"/>
+  <circle cx="300" cy="248" r="78" fill="none" stroke="#c8a66b" stroke-opacity="0.85"/>
+  <text x="300" y="300" text-anchor="middle" fill="#c8a66b" font-family="Georgia, 'Times New Roman', 'STZhongsong', 'Songti SC', SimSun, serif"
+        font-size="128" font-style="italic" fill-opacity="0.92">林</text>
+  <line x1="52" y1="420" x2="548" y2="420" stroke="#c8a66b" stroke-opacity="0.3"/>
+  <text x="52" y="452" fill="#8d8375" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="11" letter-spacing="6">ARTIST</text>
+  <text x="52" y="512" fill="#f2ead9" font-family="Georgia, 'Times New Roman', 'STZhongsong', 'Songti SC', SimSun, serif" font-size="42">林间电台</text>
+  <text x="52" y="550" fill="#c8a66b" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="10" letter-spacing="5">MUSIC ONLINE</text>
 </svg>

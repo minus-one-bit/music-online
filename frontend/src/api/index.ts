@@ -7,8 +7,14 @@ import type {
   ApiResponse,
   Artist,
   ArtistDetail,
+  AssistantResponse,
+  AssistantStatus,
   AuthResponse,
+  Comment,
+  ExternalStatus,
+  ExternalTrack,
   PageResponse,
+  RecommendationResponse,
   Playlist,
   PlaylistDetail,
   Track,
@@ -79,6 +85,37 @@ export const favoriteApi = {
 export const historyApi = {
   recent: (limit = 30) =>
     http.get('/api/me/history', { params: { limit } }) as Promise<ApiResponse<Track[]>>
+}
+
+export const externalApi = {
+  jamendoStatus: () =>
+    http.get('/api/external/jamendo/status') as Promise<ApiResponse<ExternalStatus>>,
+  jamendoSearch: (q: string, limit = 20) =>
+    http.get('/api/external/jamendo/tracks', { params: { q, limit } }) as Promise<
+      ApiResponse<ExternalTrack[]>
+    >
+}
+
+export const commentApi = {
+  list: (trackId: number) =>
+    http.get(`/api/tracks/${trackId}/comments`) as Promise<ApiResponse<Comment[]>>,
+  create: (trackId: number, content: string) =>
+    http.post(`/api/tracks/${trackId}/comments`, { content }) as Promise<ApiResponse<Comment>>,
+  remove: (id: number) => http.delete(`/api/comments/${id}`) as Promise<ApiResponse<null>>
+}
+
+export const recommendationApi = {
+  get: (limit = 8) =>
+    http.get('/api/recommendations', { params: { limit } }) as Promise<
+      ApiResponse<RecommendationResponse>
+    >
+}
+
+export const assistantApi = {
+  status: () =>
+    http.get('/api/assistant/status') as Promise<ApiResponse<AssistantStatus>>,
+  chat: (message: string) =>
+    http.post('/api/assistant/chat', { message }) as Promise<ApiResponse<AssistantResponse>>
 }
 
 export const adminApi = {

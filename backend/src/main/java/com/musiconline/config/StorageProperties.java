@@ -10,6 +10,13 @@ public record StorageProperties(
         Path root,
         String publicPrefix,
         DataSize maxAudioSize,
-        DataSize maxImageSize
+        DataSize maxImageSize,
+        String type
 ) {
+
+    public StorageProperties {
+        if (type == null || type.isBlank()) {
+            type = "local";
+        }
+    }
 }

@@ -24,6 +24,57 @@ export interface Track {
   artistName?: string
   albumId?: number
   albumTitle?: string
+  /** 来自外部曲库（如 Jamendo）的在线试听曲目，不写入本地收藏与播放历史 */
+  external?: boolean
+  provider?: string
+  sourceUrl?: string
+  licenseLabel?: string
+}
+
+export interface ExternalTrack {
+  id: string
+  title: string
+  artistName?: string
+  albumTitle?: string
+  durationSeconds: number
+  audioUrl: string
+  coverUrl?: string
+  licenseUrl?: string
+  licenseLabel?: string
+  sourceUrl?: string
+  provider: string
+}
+
+export interface ExternalStatus {
+  configured: boolean
+  provider: string
+}
+
+export interface Comment {
+  id: number
+  trackId: number
+  userId: number
+  userName: string
+  avatarUrl?: string
+  content: string
+  createdAt: string
+  mine: boolean
+}
+
+export interface RecommendationResponse {
+  items: Track[]
+  personalized: boolean
+  reason: string
+}
+
+export interface AssistantStatus {
+  configured: boolean
+  provider: string
+}
+
+export interface AssistantResponse {
+  configured: boolean
+  answer: string
 }
 
 export interface Artist {

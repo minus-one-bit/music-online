@@ -1,7 +1,7 @@
 """Generate original, royalty-free demo media for Music Online.
 
 The audio files are simple synthesized tones (no third-party samples).
-Covers are hand-built SVG gradients drawn by this script.
+Covers are hand-built SVGs in the site's black-and-gold editorial style.
 Run: py -I scripts/generate_seed_media.py
 """
 from __future__ import annotations
@@ -10,6 +10,7 @@ import math
 import os
 import struct
 import wave
+from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEED = os.path.join(ROOT, "backend", "src", "main", "resources", "seed")
@@ -34,14 +35,13 @@ TRACKS = [
     (13, 220.00),
 ]
 
-COVER_PALETTES = [
-    ("#0f2027", "#2c5364", "#7ad7c4"),
-    ("#1a1a2e", "#16213e", "#e94560"),
-    ("#3a1c71", "#d76d77", "#ffaf7b"),
-    ("#141e30", "#243b55", "#5bc0be"),
-    ("#42275a", "#734b6d", "#f2c1d1"),
-    ("#0b3d2e", "#1f6f50", "#b7e4c7"),
-]
+INK = "#f2ead9"
+MUTED = "#8d8375"
+GOLD = "#c8a66b"
+BG = "#0a0908"
+ACCENTS = ["#c8a66b", "#d8b47a", "#a98a58", "#e0c48f"]
+SERIF = "Georgia, 'Times New Roman', 'STZhongsong', 'Songti SC', SimSun, serif"
+SANS = "'Segoe UI', 'Microsoft YaHei', Arial, sans-serif"
 
 
 def write_tone(path: str, duration: int, base: float) -> None:
@@ -67,27 +67,92 @@ def write_tone(path: str, duration: int, base: float) -> None:
         handle.writeframes(bytes(frames))
 
 
-def cover_svg(title: str, palette: tuple[str, str, str]) -> str:
-    dark, mid, accent = palette
+def monogram(name: str) -> str:
+    text = name.strip()
+    if not text:
+        return "M"
+    if any("一" <= char <= "鿿" for char in text):
+        return text[0]
+    words = text.split()
+    if len(words) >= 2:
+        return (words[0][0] + words[1][0]).upper()
+    return text[:2].upper()
+
+
+def cover_svg(title: str, kind: str, index: int) -> str:
+    accent = ACCENTS[(index - 1) % len(ACCENTS)]
+    safe_title = escape(title)
+    number = f"{index:02d}"
+
+    if kind == "artist":
+        motif = f"""
+  <circle cx="300" cy="248" r="186" fill="none" stroke="{accent}" stroke-opacity="0.22"/>
+  <circle cx="300" cy="248" r="150" fill="none" stroke="{accent}" stroke-opacity="0.4" stroke-dasharray="2 9"/>
+  <circle cx="300" cy="248" r="112" fill="none" stroke="{accent}" stroke-opacity="0.6"/>
+  <circle cx="300" cy="248" r="78" fill="none" stroke="{accent}" stroke-opacity="0.85"/>
+  <text x="300" y="300" text-anchor="middle" fill="{accent}" font-family="{SERIF}"
+        font-size="128" font-style="italic" fill-opacity="0.92">{escape(monogram(title))}</text>
+  <line x1="52" y1="420" x2="548" y2="420" stroke="{accent}" stroke-opacity="0.3"/>
+  <text x="52" y="452" fill="{MUTED}" font-family="{SANS}" font-size="11" letter-spacing="6">ARTIST</text>
+  <text x="52" y="512" fill="{INK}" font-family="{SERIF}" font-size="42">{safe_title}</text>
+  <text x="52" y="550" fill="{accent}" font-family="{SANS}" font-size="10" letter-spacing="5">MUSIC ONLINE</text>
+"""
+    elif kind == "playlist":
+        motif = f"""
+  <text x="548" y="238" text-anchor="end" fill="none" stroke="{accent}" stroke-opacity="0.5"
+        stroke-width="1.1" font-family="{SERIF}" font-size="190">{number}</text>
+  <line x1="52" y1="286" x2="548" y2="286" stroke="{accent}" stroke-opacity="0.55"/>
+  <line x1="196" y1="302" x2="404" y2="302" stroke="{accent}" stroke-opacity="0.28"/>
+  <line x1="140" y1="318" x2="460" y2="318" stroke="{accent}" stroke-opacity="0.16"/>
+  <circle cx="505" cy="352" r="4" fill="{accent}"/>
+  <circle cx="520" cy="352" r="4" fill="{accent}" fill-opacity="0.5"/>
+  <circle cx="535" cy="352" r="4" fill="{accent}" fill-opacity="0.22"/>
+  <text x="52" y="440" fill="{MUTED}" font-family="{SANS}" font-size="11" letter-spacing="6">PLAYLIST</text>
+  <text x="52" y="500" fill="{INK}" font-family="{SERIF}" font-size="44">{safe_title}</text>
+  <text x="52" y="546" fill="{MUTED}" font-family="{SANS}" font-size="10" letter-spacing="4">CURATED · MUSIC ONLINE</text>
+"""
+    else:
+        cx = 396 + (index % 3 - 1) * 30
+        cy = 206 + (index % 2) * 16
+        angle = (index * 23) % 360
+        motif = f"""
+  <text x="130" y="470" text-anchor="middle" fill="{accent}" fill-opacity="0.055"
+        font-family="{SERIF}" font-size="330" font-style="italic">{number}</text>
+  <g transform="translate({cx} {cy}) rotate({angle})">
+    <circle r="168" fill="none" stroke="{accent}" stroke-opacity="0.16"/>
+    <circle r="132" fill="none" stroke="{accent}" stroke-opacity="0.34" stroke-dasharray="2 10"/>
+    <circle r="96" fill="none" stroke="{accent}" stroke-opacity="0.55"/>
+    <circle r="58" fill="none" stroke="{accent}" stroke-opacity="0.85"/>
+    <circle r="5" fill="{accent}"/>
+    <line x1="-212" y1="0" x2="-172" y2="0" stroke="{accent}" stroke-opacity="0.55"/>
+    <line x1="172" y1="0" x2="212" y2="0" stroke="{accent}" stroke-opacity="0.55"/>
+  </g>
+  <line x1="52" y1="414" x2="548" y2="414" stroke="{accent}" stroke-opacity="0.3"/>
+  <text x="52" y="448" fill="{MUTED}" font-family="{SANS}" font-size="11" letter-spacing="6">ALBUM · NO. {number}</text>
+  <text x="52" y="508" fill="{INK}" font-family="{SERIF}" font-size="46">{safe_title}</text>
+  <text x="52" y="548" fill="{accent}" font-family="{SANS}" font-size="10" letter-spacing="5">MUSIC ONLINE · 2026</text>
+"""
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{dark}"/>
-      <stop offset="100%" stop-color="{mid}"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    <radialGradient id="glow" cx="26%" cy="16%" r="86%">
+      <stop offset="0%" stop-color="#2b2214"/>
+      <stop offset="55%" stop-color="#12100c"/>
+      <stop offset="100%" stop-color="{BG}"/>
     </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
   </defs>
-  <rect width="600" height="600" fill="url(#bg)"/>
-  <circle cx="300" cy="250" r="230" fill="url(#glow)"/>
-  <circle cx="300" cy="250" r="150" fill="none" stroke="{accent}" stroke-opacity="0.55" stroke-width="2"/>
-  <circle cx="300" cy="250" r="96" fill="none" stroke="{accent}" stroke-opacity="0.8" stroke-width="2"/>
-  <circle cx="300" cy="250" r="20" fill="{accent}"/>
-  <text x="46" y="520" fill="#ffffff" fill-opacity="0.9" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600">{title}</text>
-  <text x="46" y="556" fill="{accent}" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="4">MUSIC ONLINE</text>
-</svg>
+  <rect width="600" height="600" fill="url(#glow)"/>
+  <rect width="600" height="600" filter="url(#grain)" opacity="0.055"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="{accent}" stroke-opacity="0.22"/>
+  <text x="52" y="70" fill="{accent}" font-family="{SANS}" font-size="10" letter-spacing="5">MUSIC ONLINE</text>
+  <text x="548" y="70" text-anchor="end" fill="{MUTED}" font-family="{SANS}" font-size="10" letter-spacing="3">NO. {number} / 2026</text>
+  <text x="576" y="300" transform="rotate(90 576 300)" text-anchor="middle" fill="{MUTED}"
+        font-family="{SANS}" font-size="9" letter-spacing="5">SIDE A</text>
+{motif}</svg>
 """
 
 
@@ -98,25 +163,30 @@ def main() -> None:
     for index, (duration, base) in enumerate(TRACKS, start=1):
         write_tone(os.path.join(AUDIO_DIR, f"track-{index:02d}.wav"), duration, base)
 
-    names = [
-        "林间电台", "Neon Harbor", "北纬三十度",
-        "Blue Lantern Trio", "纸飞机乐队", "晨雾钢琴",
-        "松针与晚风", "Night Signal", "城市温度",
-        "Small Hours", "逆风起飞", "清晨练习曲",
-        "深夜循环", "通勤歌单", "周末放松",
+    entries = [
+        ("artist", 1, "林间电台"),
+        ("artist", 2, "Neon Harbor"),
+        ("artist", 3, "北纬三十度"),
+        ("artist", 4, "Blue Lantern Trio"),
+        ("artist", 5, "纸飞机乐队"),
+        ("artist", 6, "晨雾钢琴"),
+        ("album", 1, "松针与晚风"),
+        ("album", 2, "Night Signal"),
+        ("album", 3, "城市温度"),
+        ("album", 4, "Small Hours"),
+        ("album", 5, "逆风起飞"),
+        ("album", 6, "清晨练习曲"),
+        ("playlist", 1, "深夜循环"),
+        ("playlist", 2, "通勤歌单"),
+        ("playlist", 3, "周末放松"),
     ]
-    for index, name in enumerate(names, start=1):
-        palette = COVER_PALETTES[(index - 1) % len(COVER_PALETTES)]
-        if index <= 6:
-            filename = f"artist-{index:02d}.svg"
-        elif index <= 12:
-            filename = f"album-{index - 6:02d}.svg"
-        else:
-            filename = f"playlist-{index - 12:02d}.svg"
-        with open(os.path.join(COVER_DIR, filename), "w", encoding="utf-8") as handle:
-            handle.write(cover_svg(name, palette))
 
-    print("generated", len(TRACKS), "audio files and", len(names), "covers in", SEED)
+    for kind, index, name in entries:
+        filename = f"{kind}-{index:02d}.svg"
+        with open(os.path.join(COVER_DIR, filename), "w", encoding="utf-8") as handle:
+            handle.write(cover_svg(name, kind, index))
+
+    print("generated", len(TRACKS), "audio files and", len(entries), "covers in", SEED)
 
 
 if __name__ == "__main__":

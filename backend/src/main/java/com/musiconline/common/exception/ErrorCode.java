@@ -12,6 +12,7 @@ public enum ErrorCode {
     NOT_FOUND(40400, "资源不存在", HttpStatus.NOT_FOUND),
     CONFLICT(40900, "资源冲突", HttpStatus.CONFLICT),
     PAYLOAD_TOO_LARGE(41300, "文件过大", HttpStatus.PAYLOAD_TOO_LARGE),
+    EXTERNAL_UNAVAILABLE(50200, "外部曲库暂时不可用", HttpStatus.BAD_GATEWAY),
     INTERNAL_ERROR(50000, "服务器内部错误", HttpStatus.INTERNAL_SERVER_ERROR);
 
     private final int code;

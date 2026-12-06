@@ -1,19 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3a1c71"/>
-      <stop offset="100%" stop-color="#d76d77"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#ffaf7b" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#ffaf7b" stop-opacity="0"/>
+    <radialGradient id="glow" cx="26%" cy="16%" r="86%">
+      <stop offset="0%" stop-color="#2b2214"/>
+      <stop offset="55%" stop-color="#12100c"/>
+      <stop offset="100%" stop-color="#0a0908"/>
     </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
   </defs>
-  <rect width="600" height="600" fill="url(#bg)"/>
-  <circle cx="300" cy="250" r="230" fill="url(#glow)"/>
-  <circle cx="300" cy="250" r="150" fill="none" stroke="#ffaf7b" stroke-opacity="0.55" stroke-width="2"/>
-  <circle cx="300" cy="250" r="96" fill="none" stroke="#ffaf7b" stroke-opacity="0.8" stroke-width="2"/>
-  <circle cx="300" cy="250" r="20" fill="#ffaf7b"/>
-  <text x="46" y="520" fill="#ffffff" fill-opacity="0.9" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600">周末放松</text>
-  <text x="46" y="556" fill="#ffaf7b" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="4">MUSIC ONLINE</text>
+  <rect width="600" height="600" fill="url(#glow)"/>
+  <rect width="600" height="600" filter="url(#grain)" opacity="0.055"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#a98a58" stroke-opacity="0.22"/>
+  <text x="52" y="70" fill="#a98a58" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="10" letter-spacing="5">MUSIC ONLINE</text>
+  <text x="548" y="70" text-anchor="end" fill="#8d8375" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="10" letter-spacing="3">NO. 03 / 2026</text>
+  <text x="576" y="300" transform="rotate(90 576 300)" text-anchor="middle" fill="#8d8375"
+        font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="9" letter-spacing="5">SIDE A</text>
+
+  <text x="548" y="238" text-anchor="end" fill="none" stroke="#a98a58" stroke-opacity="0.5"
+        stroke-width="1.1" font-family="Georgia, 'Times New Roman', 'STZhongsong', 'Songti SC', SimSun, serif" font-size="190">03</text>
+  <line x1="52" y1="286" x2="548" y2="286" stroke="#a98a58" stroke-opacity="0.55"/>
+  <line x1="196" y1="302" x2="404" y2="302" stroke="#a98a58" stroke-opacity="0.28"/>
+  <line x1="140" y1="318" x2="460" y2="318" stroke="#a98a58" stroke-opacity="0.16"/>
+  <circle cx="505" cy="352" r="4" fill="#a98a58"/>
+  <circle cx="520" cy="352" r="4" fill="#a98a58" fill-opacity="0.5"/>
+  <circle cx="535" cy="352" r="4" fill="#a98a58" fill-opacity="0.22"/>
+  <text x="52" y="440" fill="#8d8375" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="11" letter-spacing="6">PLAYLIST</text>
+  <text x="52" y="500" fill="#f2ead9" font-family="Georgia, 'Times New Roman', 'STZhongsong', 'Songti SC', SimSun, serif" font-size="44">周末放松</text>
+  <text x="52" y="546" fill="#8d8375" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="10" letter-spacing="4">CURATED · MUSIC ONLINE</text>
 </svg>

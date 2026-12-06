@@ -23,7 +23,7 @@ class LocalStorageServiceTest {
     private LocalStorageService service(long maxImageBytes) {
         StorageProperties properties = new StorageProperties(
                 tempDir, "/media/uploads",
-                DataSize.ofMegabytes(20), DataSize.ofBytes(maxImageBytes));
+                DataSize.ofMegabytes(20), DataSize.ofBytes(maxImageBytes), "local");
         return new LocalStorageService(properties);
     }
 
