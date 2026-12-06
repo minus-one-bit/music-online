@@ -120,7 +120,7 @@ JAMENDO_CLIENT_ID=你的client_id ./mvnw spring-boot:run
 
 > Jamendo 曲目是独立音乐人的 CC 授权作品，请遵守具体许可条款（署名、非商业、禁止演绎等）。
 >
-> 仓库不包含任何 Jamendo `client_id`；README 中的在线曲库截图使用本地模拟接口展示界面，配置自己的 `client_id` 后即为真实搜索结果。
+> 仓库不包含任何 Jamendo `client_id`；README 中的在线曲库截图来自真实 Jamendo 搜索，运行时通过 `JAMENDO_CLIENT_ID` 环境变量注入。
 
 ## 对象存储（MinIO）
 
