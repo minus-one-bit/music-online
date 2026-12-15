@@ -30,7 +30,7 @@ Music Online 是一个**原创**的前后端分离在线音乐平台，包含：
 
 ## 界面预览
 
-界面采用「黑金杂志风」：近黑底、暖金细线、衬线大标题与大量留白；左侧边栏 + 底部全宽播放器，窄屏自动折叠为抽屉。
+界面采用浅色「Daylight」风格：暖灰背景、白色圆角卡片与柿红强调色；左侧悬浮边栏 + 底部悬浮播放器，窄屏自动折叠为抽屉。
 
 <p align="center">
   <img src="docs/screenshots/home.png" width="49%" alt="首页">
@@ -41,8 +41,8 @@ Music Online 是一个**原创**的前后端分离在线音乐平台，包含：
   <img src="docs/screenshots/library.png" width="49%" alt="我的音乐库">
 </p>
 <p align="center">
-  <img src="docs/screenshots/search-jamendo.png" width="49%" alt="Jamendo 在线曲库">
-  <img src="docs/screenshots/player-jamendo.png" width="49%" alt="在线曲目播放">
+  <img src="docs/screenshots/artist.png" width="49%" alt="歌手详情">
+  <img src="docs/screenshots/profile.png" width="49%" alt="个人中心">
 </p>
 <p align="center">
   <img src="docs/screenshots/playlist-detail.png" width="49%" alt="歌单详情">
@@ -91,8 +91,8 @@ Music Online 是一个**原创**的前后端分离在线音乐平台，包含：
 
 ### 界面与交互
 
-- 黑金杂志风设计系统：CSS design tokens 统一颜色、字号、间距与动效
-- 中文标题使用宋体系（STZhongsong / Songti SC / SimSun），拉丁标题与数字使用 Cormorant Garamond
+- 浅色 Daylight 设计系统：CSS design tokens 统一颜色、字号、间距与动效
+- 系统无衬线字体栈（Inter / Segoe UI / PingFang SC / Microsoft YaHei），标题使用粗体紧字距层级
 - Lucide 线性图标替代 emoji；页面切换、骨架屏、空态、Toast、确认弹窗均为自研组件
 - 响应式布局：≤1024px 侧边栏折叠为抽屉，≤680px 播放器与曲目列表精简适配
 - 支持 `prefers-reduced-motion`、键盘焦点样式与 `aria-*` 标注
@@ -120,7 +120,7 @@ JAMENDO_CLIENT_ID=你的client_id ./mvnw spring-boot:run
 
 > Jamendo 曲目是独立音乐人的 CC 授权作品，请遵守具体许可条款（署名、非商业、禁止演绎等）。
 >
-> 仓库不包含任何 Jamendo `client_id`；README 中的在线曲库截图来自真实 Jamendo 搜索，运行时通过 `JAMENDO_CLIENT_ID` 环境变量注入。
+> 仓库不包含任何 Jamendo `client_id`；启用时通过启动后端时的 `JAMENDO_CLIENT_ID` 环境变量注入，未配置时搜索页会显示「未配置」，不影响本地曲库。
 
 ## 对象存储（MinIO）
 
@@ -165,7 +165,7 @@ DASHSCOPE_MODEL=qwen-plus \
 
 | 层 | 选型 |
 | --- | --- |
-| 前端 | Vue 3、TypeScript、Vite、Pinia、Vue Router、Axios、Lucide Icons、Cormorant Garamond、手写 CSS 设计系统 |
+| 前端 | Vue 3、TypeScript、Vite、Pinia、Vue Router、Axios、Lucide Icons、手写 CSS 设计系统 |
 | 后端 | Spring Boot 3.5、Java 21、Spring Security 6、Spring Validation |
 | 认证 | JWT（HS256）+ BCrypt + Redis Token 黑名单（不可用时本地降级） |
 | 数据层 | MyBatis-Plus 3.5、MySQL 8、Flyway、HikariCP |
