@@ -1,8 +1,7 @@
 <template>
-  <AuthShell quote="把夜晚、通勤和周末，&#10;收进同一条音轨。">
-    <p class="eyebrow">Welcome back</p>
+  <AuthShell quote="欢迎回来，&#10;你的歌单和收藏都在这里。">
     <h1 class="auth-title">登录</h1>
-    <p class="auth-sub">继续你的歌单、收藏与深夜循环。</p>
+    <p class="auth-sub">登录后同步你的歌单、收藏和播放历史。</p>
 
     <form class="auth-form" @submit.prevent="submit">
       <div class="field">
@@ -43,7 +42,7 @@
       <p v-if="error" class="error-text">{{ error }}</p>
 
       <button class="btn gold" type="submit" :disabled="loading">
-        {{ loading ? '登录中…' : '进入 Music Online' }}
+        {{ loading ? '登录中…' : '登录' }}
       </button>
     </form>
 

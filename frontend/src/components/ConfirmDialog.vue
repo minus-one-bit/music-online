@@ -7,7 +7,6 @@
       @keydown.esc="store.respond(false)"
     >
       <div class="modal confirm-modal" role="alertdialog" aria-modal="true" :aria-label="store.options.title">
-        <p class="eyebrow">Please confirm</p>
         <h2>{{ store.options.title }}</h2>
         <p class="confirm-message">{{ store.options.message }}</p>
         <div class="modal-foot">
@@ -55,25 +54,3 @@ watch(
   }
 )
 </script>
-
-<style scoped>
-.confirm-modal {
-  width: min(460px, 100%);
-  padding: 30px;
-}
-
-.confirm-modal h2 {
-  margin: 10px 0 12px;
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-.confirm-message {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.8;
-}
-</style>

@@ -1,11 +1,7 @@
 <template>
   <div class="section-head">
     <div class="section-head-copy">
-      <span v-if="eyebrow" class="eyebrow plain">{{ eyebrow }}</span>
-      <h2>
-        <span v-if="index" class="index">{{ index }}</span>
-        {{ title }}
-      </h2>
+      <h2>{{ title }}</h2>
     </div>
     <router-link v-if="linkTo" :to="linkTo" class="section-link">
       {{ linkText }}

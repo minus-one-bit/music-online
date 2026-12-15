@@ -279,8 +279,8 @@ async function addToPlaylist(playlist: Playlist) {
 }
 
 .picker-row:hover {
-  background: rgba(200, 166, 107, 0.06);
-  border-color: var(--line);
+  background: var(--surface-2);
+  border-color: transparent;
 }
 
 .picker-row .cover {
@@ -306,11 +306,11 @@ async function addToPlaylist(playlist: Playlist) {
 .picker-row-text span {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .picker-row > svg {
   flex: none;
-  color: var(--gold);
+  color: var(--accent-strong);
 }
 </style>

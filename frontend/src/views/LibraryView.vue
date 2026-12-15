@@ -2,7 +2,6 @@
   <div>
     <div class="page-head">
       <div>
-        <p class="eyebrow">Your library</p>
         <h1 class="display">我的音乐库</h1>
         <p class="lead">收藏、历史与歌单，都收在这一页。</p>
       </div>
@@ -98,7 +97,7 @@
       <template v-else>
         <div v-if="library.myPlaylists.length > 0" class="playlist-grid">
           <router-link
-            v-for="(playlist, index) in library.myPlaylists"
+            v-for="playlist in library.myPlaylists"
             :key="playlist.id"
             :to="`/playlists/${playlist.id}`"
             class="playlist-card"
@@ -112,7 +111,6 @@
                   · {{ playlist.trackCount }} 首
                 </p>
               </div>
-              <span class="playlist-card-no">{{ padIndex(index) }}</span>
             </div>
           </router-link>
         </div>
@@ -141,7 +139,6 @@ import TrackList from '../components/TrackList.vue'
 import { useLibraryStore } from '../stores/library'
 import { usePlayerStore } from '../stores/player'
 import { toast } from '../stores/toast'
-import { padIndex } from '../utils/format'
 
 type Tab = 'favorites' | 'history' | 'playlists'
 
@@ -197,11 +194,3 @@ watch(
 onMounted(load)
 </script>
 
-<style scoped>
-.tab-count {
-  margin-left: 4px;
-  color: var(--faint);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-</style>

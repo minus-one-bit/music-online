@@ -2,7 +2,6 @@
   <aside class="queue-drawer" :class="{ open }" aria-label="播放队列">
     <div class="queue-head">
       <div>
-        <p class="eyebrow plain">Up next</p>
         <h3>播放队列</h3>
       </div>
       <button class="icon-btn" type="button" aria-label="关闭队列" @click="$emit('close')">
@@ -59,13 +58,3 @@ defineEmits<{ close: [] }>()
 
 const player = usePlayerStore()
 </script>
-
-<style scoped>
-.queue-count {
-  margin: 0 0 10px;
-  color: var(--faint);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-</style>

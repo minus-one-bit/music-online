@@ -14,14 +14,10 @@
   <div v-else>
     <section class="hero">
       <div>
-        <p class="eyebrow">Independent music platform · Issue 01</p>
-        <h1 class="display">
-          把夜晚、通勤和周末<br />
-          放进<span class="gold-accent">同一张歌单。</span>
-        </h1>
+        <p class="eyebrow">在线音乐平台</p>
+        <h1>发现好音乐，<br />收藏此刻的心情。</h1>
         <p class="hero-copy">
-          Music Online 是一个独立完成的在线音乐平台：浏览曲库、创建歌单、
-          收藏歌曲，后台还能上传音频与封面。
+          浏览曲库、创建歌单、收藏喜欢的歌，也可以让 AI 助手帮你推荐。
         </p>
         <div class="hero-actions">
           <button class="btn gold" type="button" :disabled="hotTracks.length === 0" @click="playHot">
@@ -31,14 +27,13 @@
           <router-link class="btn" to="/playlists">浏览歌单</router-link>
         </div>
         <div class="hero-meta">
-          <div><strong>{{ totalTracks }}</strong><span>Tracks</span></div>
-          <div><strong>{{ totalArtists }}</strong><span>Artists</span></div>
-          <div><strong>{{ totalAlbums }}</strong><span>Albums</span></div>
+          <div><strong>{{ totalTracks }}</strong><span>歌曲</span></div>
+          <div><strong>{{ totalArtists }}</strong><span>歌手</span></div>
+          <div><strong>{{ totalAlbums }}</strong><span>专辑</span></div>
         </div>
       </div>
 
       <div v-if="featured" class="hero-feature">
-        <span class="hero-feature-rule" aria-hidden="true"></span>
         <div class="hero-feature-cover">
           <router-link :to="`/albums/${featured.id}`" :aria-label="`查看专辑 ${featured.title}`">
             <CoverImage :src="featured.coverPath" :alt="featured.title" />
@@ -55,12 +50,9 @@
           </button>
         </div>
         <div class="hero-feature-info">
-          <div>
-            <span class="eyebrow plain">Featured album</span>
-            <h3>{{ featured.title }}</h3>
-            <p>{{ artistNames[featured.artistId] || '未知歌手' }} · {{ formatYear(featured.releaseDate) }}</p>
-          </div>
-          <span class="hero-feature-no">01</span>
+          <span class="eyebrow plain">精选专辑</span>
+          <h3>{{ featured.title }}</h3>
+          <p>{{ artistNames[featured.artistId] || '未知歌手' }} · {{ formatYear(featured.releaseDate) }}</p>
         </div>
       </div>
     </section>
@@ -75,7 +67,7 @@
       </router-link>
     </div>
 
-    <section class="section" style="margin-top: 56px">
+    <section class="section">
       <SectionHead
         eyebrow="The chart"
         index="01"
@@ -128,12 +120,11 @@
       />
       <div v-if="playlists.length > 0" class="collection-list">
         <router-link
-          v-for="(playlist, index) in playlists"
+          v-for="playlist in playlists"
           :key="playlist.id"
           :to="`/playlists/${playlist.id}`"
           class="collection-row"
         >
-          <span class="collection-no">{{ padIndex(index) }}</span>
           <CoverImage :src="playlist.coverUrl" :alt="playlist.name" />
           <div class="collection-copy">
             <h3>{{ playlist.name }}</h3>
@@ -163,7 +154,7 @@ import TrackList from '../components/TrackList.vue'
 import { useAuthStore } from '../stores/auth'
 import { usePlayerStore } from '../stores/player'
 import { toast } from '../stores/toast'
-import { formatYear, padIndex } from '../utils/format'
+import { formatYear } from '../utils/format'
 
 const auth = useAuthStore()
 const player = usePlayerStore()
@@ -251,16 +242,10 @@ onMounted(load)
 </script>
 
 <style scoped>
-.gold-accent {
-  color: var(--gold-bright);
-}
-
 .recommend-reason {
-  margin: -8px 0 18px;
-  color: var(--faint);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  margin: -6px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .spin {

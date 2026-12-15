@@ -252,7 +252,7 @@ watch(
 }
 
 .comment-item + .comment-item {
-  border-top: 1px solid rgba(200, 166, 107, 0.09);
+  border-top: 1px solid var(--line);
 }
 
 .comment-avatar {
@@ -279,7 +279,7 @@ watch(
 
 .comment-meta span {
   color: var(--faint);
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .comment-meta .comment-delete {
@@ -329,7 +329,7 @@ watch(
   min-height: 64px;
   padding: 10px 12px;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   outline: none;
@@ -337,7 +337,7 @@ watch(
 }
 
 .comment-input-wrap textarea:focus {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 
 .comment-form-foot {
@@ -346,7 +346,7 @@ watch(
   justify-content: space-between;
   gap: 12px;
   margin-top: 8px;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .comment-login {

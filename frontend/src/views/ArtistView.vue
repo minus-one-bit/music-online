@@ -22,7 +22,6 @@
       </div>
 
       <div class="detail-info">
-        <p class="eyebrow">Artist · {{ detail.albums.length }} albums</p>
         <h1 class="display">{{ detail.artist.name }}</h1>
         <p v-if="detail.artist.bio" class="detail-desc">{{ detail.artist.bio }}</p>
 
@@ -40,15 +39,15 @@
         <div class="detail-stats">
           <div class="detail-stat">
             <strong>{{ detail.tracks.length }}</strong>
-            <span>Tracks</span>
+            <span>曲目</span>
           </div>
           <div class="detail-stat">
             <strong>{{ detail.albums.length }}</strong>
-            <span>Albums</span>
+            <span>专辑</span>
           </div>
           <div class="detail-stat">
             <strong>{{ totalMinutes }}</strong>
-            <span>Minutes</span>
+            <span>分钟</span>
           </div>
         </div>
       </div>

@@ -1,7 +1,6 @@
 <template>
   <div>
     <div class="search-hero">
-      <p class="eyebrow">Search the catalogue</p>
       <h1 class="display">想听点什么？</h1>
       <form class="search-field" role="search" @submit.prevent="submit">
         <Search :size="22" :stroke-width="1.4" />
@@ -132,7 +131,6 @@
         <section class="section">
           <div class="section-head">
             <div class="section-head-copy">
-              <span class="eyebrow plain">Browse by genre</span>
               <h2>从曲风开始</h2>
             </div>
           </div>
@@ -161,12 +159,12 @@
 
       <template v-else>
         <section v-if="tracks.length > 0" class="search-group">
-          <h2>歌曲 <small>{{ trackTotal }} results</small></h2>
+          <h2>歌曲 <small>{{ trackTotal }} 首</small></h2>
           <TrackList :tracks="tracks" />
         </section>
 
         <section v-if="albums.length > 0" class="search-group">
-          <h2>专辑 <small>{{ albums.length }} results</small></h2>
+          <h2>专辑 <small>{{ albums.length }} 张</small></h2>
           <div class="card-grid">
             <router-link
               v-for="album in albums"
@@ -182,7 +180,7 @@
         </section>
 
         <section v-if="artists.length > 0" class="search-group">
-          <h2>歌手 <small>{{ artists.length }} results</small></h2>
+          <h2>歌手 <small>{{ artists.length }} 位</small></h2>
           <div class="artist-strip">
             <router-link
               v-for="artist in artists"
@@ -449,31 +447,3 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style scoped>
-.genre-chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px;
-}
-
-.genre-chip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 18px;
-  color: var(--ink-2);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  transition: 0.2s ease;
-}
-
-.genre-chip:hover {
-  color: var(--gold-bright);
-  border-color: var(--gold);
-  background: rgba(200, 166, 107, 0.05);
-  transform: translateY(-2px);
-}
-</style>

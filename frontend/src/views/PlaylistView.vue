@@ -18,9 +18,6 @@
       </div>
 
       <div class="detail-info">
-        <p class="eyebrow">
-          Playlist · {{ playlist.visibility === 'PRIVATE' ? 'Private' : 'Public' }}
-        </p>
         <h1 class="display">{{ playlist.name }}</h1>
         <div class="detail-meta">
           <span>{{ playlist.ownerName }}</span>
@@ -71,15 +68,15 @@
         <div class="detail-stats">
           <div class="detail-stat">
             <strong>{{ tracks.length }}</strong>
-            <span>Tracks</span>
+            <span>曲目</span>
           </div>
           <div class="detail-stat">
             <strong>{{ totalMinutes }}</strong>
-            <span>Minutes</span>
+            <span>分钟</span>
           </div>
           <div class="detail-stat">
             <strong>{{ favorite ? '♥' : '—' }}</strong>
-            <span>Saved</span>
+            <span>已收藏</span>
           </div>
         </div>
       </div>
@@ -99,7 +96,6 @@
     <section v-if="isOwner" class="panel add-panel">
       <div class="add-head">
         <div>
-          <p class="eyebrow plain">Add tracks</p>
           <h3>添加歌曲</h3>
         </div>
         <span class="faint">搜索曲库并加入这张歌单</span>
@@ -381,81 +377,3 @@ watch(
 )
 </script>
 
-<style scoped>
-.fav-on {
-  color: var(--gold);
-  border-color: var(--gold);
-}
-
-.add-panel {
-  margin-top: 8px;
-}
-
-.add-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.add-head h3 {
-  margin: 6px 0 0;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 500;
-}
-
-.add-search {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.add-results {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 16px;
-}
-
-.add-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--line);
-}
-
-.add-row .cover {
-  flex: none;
-  width: 42px;
-  height: 42px;
-}
-
-.add-row-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.add-row-text strong {
-  display: block;
-  overflow: hidden;
-  font-size: 13px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.add-row-text span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.add-empty {
-  margin: 16px 0 0;
-  font-size: 12px;
-}
-</style>

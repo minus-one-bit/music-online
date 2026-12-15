@@ -2,7 +2,6 @@
   <div>
     <div class="page-head">
       <div>
-        <p class="eyebrow">Console · Admin</p>
         <h1 class="display">管理后台</h1>
         <p class="lead">维护曲库、专辑与用户状态，上传音频和封面。</p>
       </div>
@@ -479,67 +478,3 @@ async function toggleUser(user: AdminUser) {
 onMounted(load)
 </script>
 
-<style scoped>
-.admin-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.admin-filter {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: min(360px, 100%);
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  transition: border-color 0.2s ease;
-}
-
-.admin-filter:focus-within {
-  border-color: var(--gold);
-}
-
-.admin-filter svg {
-  flex: none;
-  color: var(--faint);
-}
-
-.admin-filter input {
-  width: 100%;
-  height: 42px;
-  background: transparent;
-  border: 0;
-  outline: none;
-}
-
-.admin-count {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-}
-
-.track-cell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.track-cell .cover {
-  flex: none;
-  width: 34px;
-  height: 34px;
-}
-
-.spin {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-</style>

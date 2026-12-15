@@ -1,8 +1,7 @@
 <template>
-  <AuthShell quote="先收藏一首歌，&#10;再慢慢收藏一个自己。">
-    <p class="eyebrow">Create account</p>
+  <AuthShell quote="注册一个账号，&#10;把喜欢的歌都收进来。">
     <h1 class="auth-title">注册</h1>
-    <p class="auth-sub">建立账号，开始收藏和整理你的声音。</p>
+    <p class="auth-sub">创建账号，开始收藏歌曲、整理属于自己的歌单。</p>
 
     <form class="auth-form" @submit.prevent="submit">
       <div class="field">

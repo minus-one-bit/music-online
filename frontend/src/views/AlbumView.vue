@@ -18,7 +18,6 @@
       </div>
 
       <div class="detail-info">
-        <p class="eyebrow">Album · {{ formatYear(detail.album.releaseDate) || 'Undated' }}</p>
         <h1 class="display">{{ detail.album.title }}</h1>
         <div class="detail-meta">
           <router-link
@@ -51,15 +50,15 @@
         <div class="detail-stats">
           <div class="detail-stat">
             <strong>{{ detail.tracks.length }}</strong>
-            <span>Tracks</span>
+            <span>曲目</span>
           </div>
           <div class="detail-stat">
             <strong>{{ totalMinutes }}</strong>
-            <span>Minutes</span>
+            <span>分钟</span>
           </div>
           <div class="detail-stat">
             <strong>{{ formatYear(detail.album.releaseDate) || '—' }}</strong>
-            <span>Released</span>
+            <span>发行年份</span>
           </div>
         </div>
       </div>

@@ -19,11 +19,12 @@ const failed = ref(false)
 const monogram = computed(() => initials(props.alt))
 
 const tones: Array<[string, string]> = [
-  ['#3b2c18', '#0d0a07'],
-  ['#2c2417', '#0b0907'],
-  ['#43301a', '#100c08'],
-  ['#26221a', '#0a0908'],
-  ['#4a341c', '#120d08']
+  ['#fb923c', '#ea580c'],
+  ['#f472b6', '#db2777'],
+  ['#60a5fa', '#2563eb'],
+  ['#34d399', '#059669'],
+  ['#a78bfa', '#7c3aed'],
+  ['#fbbf24', '#d97706']
 ]
 
 function hash(text: string): number {
@@ -37,7 +38,7 @@ function hash(text: string): number {
 const fallbackStyle = computed(() => {
   const [light, dark] = tones[hash(props.alt) % tones.length]
   return {
-    background: `radial-gradient(circle at 28% 18%, ${light}, ${dark} 68%)`
+    background: `linear-gradient(135deg, ${light}, ${dark})`
   }
 })
 
@@ -48,9 +49,3 @@ watch(
   }
 )
 </script>
-
-<style scoped>
-.cover {
-  border: 1px solid rgba(200, 166, 107, 0.12);
-}
-</style>

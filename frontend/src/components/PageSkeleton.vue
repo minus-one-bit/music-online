@@ -80,9 +80,9 @@ withDefaults(defineProps<{ variant?: 'home' | 'list' | 'grid' | 'detail' }>(), {
 .sk-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
-  gap: 64px;
+  gap: 40px;
   align-items: center;
-  margin-bottom: 56px;
+  margin-bottom: 40px;
 }
 
 .sk-hero-copy {
@@ -105,9 +105,9 @@ withDefaults(defineProps<{ variant?: 'home' | 'list' | 'grid' | 'detail' }>(), {
 
 .sk-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 22px 18px;
-  margin-top: 34px;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 18px 16px;
+  margin-top: 24px;
 }
 
 .sk-grid > div {
@@ -119,16 +119,16 @@ withDefaults(defineProps<{ variant?: 'home' | 'list' | 'grid' | 'detail' }>(), {
 .sk-rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 6px;
+  margin-top: 16px;
 }
 
 .sk-detail {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
   align-items: end;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .sk-detail-copy {

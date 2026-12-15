@@ -6,7 +6,6 @@
         <template v-else>{{ userInitials }}</template>
       </div>
       <div>
-        <p class="eyebrow">Account · {{ auth.isAdmin ? 'Administrator' : 'Listener' }}</p>
         <h1 class="display">{{ displayName }}</h1>
         <p>{{ auth.user?.email }}</p>
       </div>

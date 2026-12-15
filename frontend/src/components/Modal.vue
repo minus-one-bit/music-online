@@ -12,7 +12,6 @@
       >
         <div class="modal-head">
           <div>
-            <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>
             <h2>{{ title }}</h2>
           </div>
           <button class="icon-btn modal-close" type="button" aria-label="关闭" @click="close">

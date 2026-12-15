@@ -12,7 +12,7 @@ withDefaults(
   {
     width: '100%',
     height: '16px',
-    radius: '2px'
+    radius: '10px'
   }
 )
 </script>

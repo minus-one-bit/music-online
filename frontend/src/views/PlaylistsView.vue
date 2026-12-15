@@ -2,9 +2,8 @@
   <div>
     <div class="page-head">
       <div>
-        <p class="eyebrow">Public collections</p>
         <h1 class="display">公开歌单</h1>
-        <p class="lead">别人的深夜循环，也可能成为你的下一张收藏。</p>
+        <p class="lead">看看大家都在听什么，也许会遇到下一张喜欢的歌单。</p>
       </div>
       <div class="page-head-actions">
         <button v-if="auth.isLoggedIn" class="btn gold" type="button" @click="openCreate">
@@ -22,7 +21,7 @@
     <template v-else>
       <div v-if="playlists.length > 0" class="playlist-grid">
         <router-link
-          v-for="(playlist, index) in playlists"
+          v-for="playlist in playlists"
           :key="playlist.id"
           :to="`/playlists/${playlist.id}`"
           class="playlist-card"
@@ -33,7 +32,6 @@
               <h3>{{ playlist.name }}</h3>
               <p>{{ playlist.ownerName }} · {{ playlist.trackCount }} 首</p>
             </div>
-            <span class="playlist-card-no">{{ padIndex(index) }}</span>
           </div>
         </router-link>
       </div>
@@ -102,7 +100,6 @@ import PageSkeleton from '../components/PageSkeleton.vue'
 import { useAuthStore } from '../stores/auth'
 import { useLibraryStore } from '../stores/library'
 import { toast } from '../stores/toast'
-import { padIndex } from '../utils/format'
 
 const auth = useAuthStore()
 const library = useLibraryStore()
